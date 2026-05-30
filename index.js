@@ -8,7 +8,7 @@
 
 'use strict';
 
-module.exports = function (homebridge) {
-  let PrinterPlatform = require('./src/platform.js')(homebridge);
-  homebridge.registerPlatform('homebridge-printer', 'PrinterPlatform', PrinterPlatform, true);
+module.exports = (api) => {
+  const PrinterPlatform = require('./src/platform.js')(api);
+  api.registerPlatform('PrinterPlatform', PrinterPlatform);
 };

@@ -128,7 +128,7 @@ class ContactAccessory {
     if (!service.testCharacteristic(this.api.hap.Characteristic.ResetTotal))
       service.addCharacteristic(this.api.hap.Characteristic.ResetTotal);
 
-    service.getCharacteristic(this.api.hap.Characteristic.ResetTotal).on('set', (value, callback) => {
+    service.getCharacteristic(this.api.hap.Characteristic.ResetTotal).onSet(() => {
       Logger.info('Resetting FakeGato..', this.accessory.displayName);
 
       const now = Math.round(new Date().valueOf() / 1000);
@@ -141,8 +141,6 @@ class ContactAccessory {
       service
         .getCharacteristic(this.api.hap.Characteristic.TimesOpened)
         .updateValue(this.accessory.context.timesOpened);
-
-      callback(null);
     });
 
     this.historyService = new this.FakeGatoHistoryService('door', this.accessory, {

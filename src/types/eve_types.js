@@ -1,164 +1,159 @@
 'use strict';
 
-const inherits = require('util').inherits;
-
 module.exports = {
   registerWith: function (hap) {
-    const Characteristic = hap.Characteristic;
-    const Service = hap.Service;
+    const { Characteristic, Service, Formats, Perms, Units } = hap;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // ResetTotal
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.ResetTotal = function () {
-      Characteristic.call(this, 'Reset Total', 'E863F112-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.UINT32,
-        unit: Characteristic.Units.SECONDS,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.ResetTotal, Characteristic);
-    Characteristic.ResetTotal.UUID = 'E863F112-079E-48FF-8F27-9C2605A29F52';
+    // ── EVE Custom Characteristics ───────────────────────────────────────────
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // HistoryStatus
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.HistoryStatus = function () {
-      Characteristic.call(this, 'History Status', 'E863F116-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.DATA,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.HistoryStatus, Characteristic);
-    Characteristic.HistoryStatus.UUID = 'E863F116-079E-48FF-8F27-9C2605A29F52';
+    class ResetTotal extends Characteristic {
+      static UUID = 'E863F112-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('Reset Total', ResetTotal.UUID);
+        this.setProps({
+          format: Formats.UINT32,
+          unit: Units.SECONDS,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.ResetTotal = ResetTotal;
+    Characteristic.ResetTotal.UUID = ResetTotal.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // HistoryEntries
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.HistoryEntries = function () {
-      Characteristic.call(this, 'History Entries', 'E863F117-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.DATA,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.HistoryEntries, Characteristic);
-    Characteristic.HistoryEntries.UUID = 'E863F117-079E-48FF-8F27-9C2605A29F52';
+    class HistoryStatus extends Characteristic {
+      static UUID = 'E863F116-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('History Status', HistoryStatus.UUID);
+        this.setProps({
+          format: Formats.DATA,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.HistoryStatus = HistoryStatus;
+    Characteristic.HistoryStatus.UUID = HistoryStatus.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // HistoryRequest
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.HistoryRequest = function () {
-      Characteristic.call(this, 'History Request', 'E863F11C-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.DATA,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.HistoryRequest, Characteristic);
-    Characteristic.HistoryRequest.UUID = 'E863F11C-079E-48FF-8F27-9C2605A29F52';
+    class HistoryEntries extends Characteristic {
+      static UUID = 'E863F117-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('History Entries', HistoryEntries.UUID);
+        this.setProps({
+          format: Formats.DATA,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.HistoryEntries = HistoryEntries;
+    Characteristic.HistoryEntries.UUID = HistoryEntries.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // SetTime
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.SetTime = function () {
-      Characteristic.call(this, 'Set Time', 'E863F121-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.DATA,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.SetTime, Characteristic);
-    Characteristic.SetTime.UUID = 'E863F121-079E-48FF-8F27-9C2605A29F52';
+    class HistoryRequest extends Characteristic {
+      static UUID = 'E863F11C-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('History Request', HistoryRequest.UUID);
+        this.setProps({
+          format: Formats.DATA,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.HistoryRequest = HistoryRequest;
+    Characteristic.HistoryRequest.UUID = HistoryRequest.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // LastActivation
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.LastActivation = function () {
-      Characteristic.call(this, 'Last Activation', 'E863F11A-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.UINT32,
-        unit: Characteristic.Units.SECONDS,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.LastActivation, Characteristic);
-    Characteristic.LastActivation.UUID = 'E863F11A-079E-48FF-8F27-9C2605A29F52';
+    class SetTime extends Characteristic {
+      static UUID = 'E863F121-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('Set Time', SetTime.UUID);
+        this.setProps({
+          format: Formats.DATA,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.SetTime = SetTime;
+    Characteristic.SetTime.UUID = SetTime.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // TimesOpened
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.TimesOpened = function () {
-      Characteristic.call(this, 'Times Opened', 'E863F129-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.UINT32,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.TimesOpened, Characteristic);
-    Characteristic.TimesOpened.UUID = 'E863F129-079E-48FF-8F27-9C2605A29F52';
+    class LastActivation extends Characteristic {
+      static UUID = 'E863F11A-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('Last Activation', LastActivation.UUID);
+        this.setProps({
+          format: Formats.UINT32,
+          unit: Units.SECONDS,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.LastActivation = LastActivation;
+    Characteristic.LastActivation.UUID = LastActivation.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // OpenDuration
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.OpenDuration = function () {
-      Characteristic.call(this, 'Open Duration', 'E863F118-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.UINT32,
-        unit: Characteristic.Units.SECONDS,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.OpenDuration, Characteristic);
-    Characteristic.OpenDuration.UUID = 'E863F118-079E-48FF-8F27-9C2605A29F52';
+    class TimesOpened extends Characteristic {
+      static UUID = 'E863F129-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('Times Opened', TimesOpened.UUID);
+        this.setProps({
+          format: Formats.UINT32,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.TimesOpened = TimesOpened;
+    Characteristic.TimesOpened.UUID = TimesOpened.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // ClosedDuration
-    /// /////////////////////////////////////////////////////////////////////////
-    Characteristic.ClosedDuration = function () {
-      Characteristic.call(this, 'Closed Duration', 'E863F119-079E-48FF-8F27-9C2605A29F52');
-      this.setProps({
-        format: Characteristic.Formats.UINT32,
-        unit: Characteristic.Units.SECONDS,
-        perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY, Characteristic.Perms.WRITE],
-      });
-      this.value = this.getDefaultValue();
-    };
-    inherits(Characteristic.ClosedDuration, Characteristic);
-    Characteristic.ClosedDuration.UUID = 'E863F119-079E-48FF-8F27-9C2605A29F52';
+    class OpenDuration extends Characteristic {
+      static UUID = 'E863F118-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('Open Duration', OpenDuration.UUID);
+        this.setProps({
+          format: Formats.UINT32,
+          unit: Units.SECONDS,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.OpenDuration = OpenDuration;
+    Characteristic.OpenDuration.UUID = OpenDuration.UUID;
 
-    /// /////////////////////////////////////////////////////////////////////////
-    // ContactSensor
-    /// /////////////////////////////////////////////////////////////////////////
-    Service.ContactSensor = function (displayName, subtype) {
-      Service.call(this, displayName, '00000080-0000-1000-8000-0026BB765291', subtype);
-      // Required Characteristics
-      this.addCharacteristic(Characteristic.ContactSensorState);
+    class ClosedDuration extends Characteristic {
+      static UUID = 'E863F119-079E-48FF-8F27-9C2605A29F52';
+      constructor() {
+        super('Closed Duration', ClosedDuration.UUID);
+        this.setProps({
+          format: Formats.UINT32,
+          unit: Units.SECONDS,
+          perms: [Perms.PAIRED_READ, Perms.NOTIFY, Perms.PAIRED_WRITE],
+        });
+        this.value = this.getDefaultValue();
+      }
+    }
+    Characteristic.ClosedDuration = ClosedDuration;
+    Characteristic.ClosedDuration.UUID = ClosedDuration.UUID;
 
-      // Optional Characteristics EVE
-      this.addOptionalCharacteristic(Characteristic.TimesOpened);
-      this.addOptionalCharacteristic(Characteristic.OpenDuration);
-      this.addOptionalCharacteristic(Characteristic.ClosedDuration);
-      this.addOptionalCharacteristic(Characteristic.LastActivation);
-
-      // Optional Characteristics
-      this.addOptionalCharacteristic(Characteristic.StatusActive);
-      this.addOptionalCharacteristic(Characteristic.StatusFault);
-      this.addOptionalCharacteristic(Characteristic.StatusTampered);
-      this.addOptionalCharacteristic(Characteristic.StatusLowBattery);
-      this.addOptionalCharacteristic(Characteristic.Name);
-    };
-    inherits(Service.ContactSensor, Service);
-    Service.ContactSensor.UUID = '00000080-0000-1000-8000-0026BB765291';
+    // ── EVE ContactSensor Service ────────────────────────────────────────────
+    class ContactSensorService extends Service {
+      static UUID = '00000080-0000-1000-8000-0026BB765291';
+      constructor(displayName, subtype) {
+        super(displayName, ContactSensorService.UUID, subtype);
+        this.addCharacteristic(Characteristic.ContactSensorState);
+        this.addOptionalCharacteristic(Characteristic.TimesOpened);
+        this.addOptionalCharacteristic(Characteristic.OpenDuration);
+        this.addOptionalCharacteristic(Characteristic.ClosedDuration);
+        this.addOptionalCharacteristic(Characteristic.LastActivation);
+        this.addOptionalCharacteristic(Characteristic.StatusActive);
+        this.addOptionalCharacteristic(Characteristic.StatusFault);
+        this.addOptionalCharacteristic(Characteristic.StatusTampered);
+        this.addOptionalCharacteristic(Characteristic.StatusLowBattery);
+        this.addOptionalCharacteristic(Characteristic.Name);
+      }
+    }
+    Service.ContactSensor = ContactSensorService;
+    Service.ContactSensor.UUID = ContactSensorService.UUID;
   },
 };
