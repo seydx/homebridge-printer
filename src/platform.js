@@ -18,9 +18,9 @@ const PLATFORM_NAME = 'PrinterPlatform';
 
 var Accessory, UUIDGen, FakeGatoHistoryService;
 
-module.exports = function (homebridge) {
-  Accessory = homebridge.platformAccessory;
-  UUIDGen = homebridge.hap.uuid;
+module.exports = (api) => {
+  Accessory = api.platformAccessory;
+  UUIDGen = api.hap.uuid;
 
   return PrinterPlatform;
 };
